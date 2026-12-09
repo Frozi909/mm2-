@@ -1,0 +1,57 @@
+from typing import Any, List
+
+from base_plugin import BasePlugin
+from ui.settings import Header, Switch, Selector, Input, Text
+
+__id__ = "snowmen_everywhere"
+__name__ = "Snowmen Everywhere"
+__description__ = "Маленькие анимированные снеговики по краям экрана"
+__author__ = "Frozi"
+__version__ = "1.0.0"
+__icon__ = "exteraPlugins/1"
+__category__ = ["appearance", "fun"]
+
+
+class SnowmenPlugin(BasePlugin):
+
+    def create_settings(self) -> List[Any]:
+        return [
+            Header(text="☃️ Снеговики"),
+
+            Switch(
+                key="enabled",
+                text="Включить снеговиков",
+                default=True
+            ),
+
+            Selector(
+                key="count",
+                text="Количество снеговиков",
+                items=[str(i) for i in range(1, 21)],
+                default=3
+            ),
+
+            Input(
+                key="color",
+                text="Цвет снеговиков (HEX)",
+                default="#FFFFFF",
+                subtext="Например: #FFFFFF или #00AAFF"
+            ),
+
+            Switch(
+                key="freeze",
+                text="Иногда останавливаются",
+                default=True
+            ),
+
+            Text(
+                text="Анимация",
+                subtext="Снеговики должны двигаться по краям экрана."
+            ),
+        ]
+
+    def on_plugin_load(self):
+        self.logger.info("Snowmen Everywhere loaded")
+
+    def on_plugin_unload(self):
+        self.logger.info("Snowmen Everywhere unloaded")
